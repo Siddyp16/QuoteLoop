@@ -29,7 +29,7 @@ function OutcomeChart({submitted}:{submitted:Quote[]}) {
   return <section className="panel outcomes">
     <h2>Quote outcomes</h2>
     <div className="ring-body">
-      <div className="ring">
+      <div className="outcome-ring">
         <svg viewBox="0 0 120 120" aria-hidden>
           <circle cx="60" cy="60" r="49" fill="none" stroke="#edf2f4" strokeWidth="16"/>
           {groups.map(({label,n,color})=>{
@@ -78,7 +78,7 @@ type Series = ReturnType<typeof buildSeries>;
 function Trend({series,currency,range}:{series:Series;currency:Currency;range:React.ReactNode}) {
   const fill = useId();
   const [hover,setHover]=useState<number|null>(null);
-  const peak = Math.max(100,...series.map(d=>d.sent));
+  const peak = Math.max(40000,...series.map(d=>d.sent));
   const scale = Math.pow(10,Math.floor(Math.log10(peak/4)));
   const ceiling = Math.ceil(peak/4/scale)*scale*4;
   const x = (i:number)=>1+i*498/Math.max(1,series.length-1);
@@ -106,7 +106,7 @@ function Trend({series,currency,range}:{series:Series;currency:Currency;range:Re
           onFocus={()=>setHover(i)} onBlur={()=>setHover(null)}
           onMouseEnter={()=>setHover(i)} onMouseLeave={()=>setHover(null)}
           onClick={()=>setHover(i)}/>)}
-        <div className="axis-x">{series.map((p,i)=>i%2===0||i===series.length-1?<span key={p.label} style={{left:x(i)/5+"%"}}>{p.label}</span>:null)}</div>
+        <div className="axis-x">{series.map((p,i)=>i===series.length-1||(i%2===0&&i<series.length-2)?<span key={p.label} style={{left:x(i)/5+"%"}}>{p.label}</span>:null)}</div>
         {selected && <div className="chart-tip" style={{left:Math.max(20,Math.min(80,x(hover!)/5))+"%"}}><strong>{selected.label}{selected.label!==selected.end?" – "+selected.end:""}</strong><div>Submitted {money(selected.sent,currency)}</div><div>Outstanding {money(selected.open,currency)}</div></div>}
       </div>
     </div>

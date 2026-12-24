@@ -815,19 +815,19 @@ button {
   padding-top: 8px;
 }
 
-.ring {
+.outcome-ring {
   position: relative;
   width: 136px;
   height: 136px;
   flex: none;
 }
 
-.ring svg {
+.outcome-ring svg {
   width: 100%;
   height: 100%;
 }
 
-.ring > div {
+.outcome-ring > div {
   position: absolute;
   inset: 0;
   display: flex;
@@ -836,13 +836,13 @@ button {
   justify-content: center;
 }
 
-.ring strong {
+.outcome-ring strong {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.1;
 }
 
-.ring small {
+.outcome-ring small {
   font-size: 12px;
   color: var(--muted);
 }
