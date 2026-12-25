@@ -49,7 +49,7 @@ function previewTemplate(template: string, businessName: string) {
 }
 
 export function Settings() {
-  const { state, demo, email, now, busy, error, setError, open, save } = useDesk();
+  const { state, demo, sandbox, email, now, busy, error, setError, open, save } = useDesk();
   const [draft, setDraft] = useState<SettingsType>(() => structuredClone(state.settings));
   const [previewStep, setPreviewStep] = useState<number | null>(null);
 
@@ -360,26 +360,46 @@ export function Settings() {
         </div>
       </section>
 
-      <section className="panel settings-section danger-zone">
-        <div className="section-heading">
-          <div>
-            <h2>{demo ? "Reset or delete demo workspace" : "Delete account"}</h2>
-            <p className="subtle">
-              {demo
-                ? "Permanently deletes this local demo workspace and signs you out. Export any data you want to keep first."
-                : "Permanently removes your account, workspace, customers, quotes, and follow-up history. Password confirmation is required."}
-            </p>
+      {sandbox ? (
+        <section className="panel settings-section">
+          <div className="section-heading">
+            <div>
+              <h2>Reset interactive demo</h2>
+              <p className="subtle">
+                Reloads the fictional sample workspace. Ready to track your real business quotes? Create a free account anytime.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => window.location.reload()}
+            >
+              Reset sample data
+            </button>
           </div>
-          <button
-            type="button"
-            className="btn danger"
-            onClick={() => open({ type: "delete" })}
-          >
-            <AlertTriangle size={16} />
-            {demo ? "Delete demo workspace" : "Delete account"}
-          </button>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section className="panel settings-section danger-zone">
+          <div className="section-heading">
+            <div>
+              <h2>{demo ? "Reset or delete demo workspace" : "Delete account"}</h2>
+              <p className="subtle">
+                {demo
+                  ? "Permanently deletes this local demo workspace and signs you out. Export any data you want to keep first."
+                  : "Permanently removes your account, workspace, customers, quotes, and follow-up history. Password confirmation is required."}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn danger"
+              onClick={() => open({ type: "delete" })}
+            >
+              <AlertTriangle size={16} />
+              {demo ? "Delete demo workspace" : "Delete account"}
+            </button>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -15,6 +15,7 @@ export type Panel =
 export type Desk = {
   state:Workspace;
   demo:boolean;
+  sandbox:boolean;
   email:string;
   now:Date;
   busy:boolean;

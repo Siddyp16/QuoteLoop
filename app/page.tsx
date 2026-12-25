@@ -147,12 +147,18 @@ export default function Home() {
             </p>
             <div className={styles.actions}>
               <Link href={start} prefetch={false} className={styles.primary}>
-                {demo ? "Try the demo" : "Get started"}{" "}
+                {demo ? "Try the demo" : "Get started free"}{" "}
                 <ArrowRight size={18} aria-hidden />
               </Link>
-              <a href="#how-it-works" className={styles.secondary}>
-                How it works <ArrowDown size={17} aria-hidden />
-              </a>
+              {demo ? (
+                <a href="#how-it-works" className={styles.secondary}>
+                  How it works <ArrowDown size={17} aria-hidden />
+                </a>
+              ) : (
+                <Link href="/try" prefetch={false} className={styles.secondary}>
+                  Try interactive demo <ArrowRight size={17} aria-hidden />
+                </Link>
+              )}
             </div>
           </div>
           <figure id="product" className={styles.product}>
@@ -162,17 +168,15 @@ export default function Home() {
                   <DashboardPreview />
                 </div>
               </div>
-              {demo && (
-                <Link
-                  className={styles.previewLink}
-                  aria-label="Open the interactive QuoteLoop dashboard demo"
-                  href="/demo"
-                  prefetch={false}
-                />
-              )}
+              <Link
+                className={styles.previewLink}
+                aria-label="Open the interactive QuoteLoop dashboard demo"
+                href={demo ? "/demo" : "/try"}
+                prefetch={false}
+              />
             </div>
             <figcaption>
-              Demo workspace with fictional customers and quotes
+              Demo workspace with fictional customers and quotes — click to try it live
             </figcaption>
           </figure>
         </section>

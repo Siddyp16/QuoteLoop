@@ -43,6 +43,33 @@ test.describe("QuoteLoop marketing and legal pages", () => {
 
     expect(pageErrors).toEqual([]);
   });
+
+  test("supports instant no-signup interactive sandbox at /try without server auth", async ({
+    page,
+  }) => {
+    const pageErrors = trackPageErrors(page);
+
+    await page.goto("/try");
+    await expect(page.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Interactive demo notice" })).toBeVisible();
+
+    // Create a quote purely in browser memory and verify Quotes + Follow-ups update.
+    await page.getByRole("button", { name: "New quote" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Service description").fill("Sandbox driveway wash");
+    await dialog.getByLabel("Quote amount").fill("325.00");
+    await dialog.getByRole("button", { name: "Create & mark sent" }).click();
+
+    await expect(dialog.getByRole("heading", { name: "Quote details" })).toBeVisible();
+    await expect(dialog.locator(".follow-row")).toHaveCount(3);
+    await dialog.getByRole("button", { name: "Close dialog" }).click();
+
+    await page.getByRole("link", { name: "Quotes" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Quotes" })).toBeVisible();
+    await expect(page.getByText("Sandbox driveway wash")).toBeVisible();
+
+    expect(pageErrors).toEqual([]);
+  });
 });
 
 test.describe("QuoteLoop core end-to-end workflow", () => {
